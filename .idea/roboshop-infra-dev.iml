@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$">
+      <excludeFolder url="file://$MODULE_DIR$/01-vpc/.terraform" />
+      <excludeFolder url="file://$MODULE_DIR$/02-sg/.terraform" />
+      <excludeFolder url="file://$MODULE_DIR$/03-bastion/.terraform" />
+      <excludeFolder url="file://$MODULE_DIR$/04-vpn/.terraform" />
+      <excludeFolder url="file://$MODULE_DIR$/05-databases/.terraform" />
+      <excludeFolder url="file://$MODULE_DIR$/06-backend-alb/.terraform" />
+      <excludeFolder url="file://$MODULE_DIR$/07-catalogue/.terraform" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>
