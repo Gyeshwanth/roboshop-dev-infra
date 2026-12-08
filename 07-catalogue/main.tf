@@ -13,7 +13,6 @@ resource "aws_lb_target_group" "catalogue" {
     healthy_threshold   = 2
     unhealthy_threshold = 3
   }
-
 }
 
 resource "aws_instance" "catalogue" {
@@ -96,7 +95,7 @@ resource "aws_launch_template" "catalogue" {
   instance_initiated_shutdown_behavior = "terminate" # need terminate if delete still cost for instance
   update_default_version               = true        # each time you update, new version will become default
   instance_type                        = "t3.micro"
-  vpc_security_group_ids               = local.vpc_id
+  vpc_security_group_ids               = [local.catalogue_sg_id]
 
   tag_specifications {
     resource_type = "instance"
@@ -135,21 +134,15 @@ resource "aws_autoscaling_group" "catalogue" {
   max_size                  = 10
   min_size                  = 1
   desired_capacity          = 1
-  health_check_grace_period = 120
+  health_check_grace_period = 90
   health_check_type         = "ELB"
 
   launch_template {
     id      = aws_launch_template.catalogue.id
     version = aws_launch_template.catalogue.latest_version
   }
-  vpc_zone_identifier = [local.private_subnets_ids]
-
-  tag {
-    key                 = "explicit2"
-    value               = "value2"
-    propagate_at_launch = true
-  }
-
+  vpc_zone_identifier = local.private_subnets_ids
+  target_group_arns = [aws_lb_target_group.catalogue.arn]
   dynamic "tag" {
     for_each = merge(local.common_tags, { Name = local.name })
     content {
@@ -168,7 +161,7 @@ resource "aws_autoscaling_group" "catalogue" {
     preferences {
       min_healthy_percentage = 50
     }
-    triggers = ["launch_template"]
+     triggers = ["launch_template"]
   }
 }
 
@@ -192,15 +185,17 @@ resource "aws_lb_listener_rule" "catalogue" {
 
   action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.catalogue
+    target_group_arn = aws_lb_target_group.catalogue.arn
   }
 
   condition {
     host_header {
-      values = ["catalogue-backend.${var.zone_name}"]
+      values = ["catalogue.backend-${var.environment}.${var.zone_name}"]
     }
   }
 }
+
+
 
 
 

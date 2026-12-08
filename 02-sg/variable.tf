@@ -24,7 +24,12 @@ variable "backend_alb_description" {
 variable "backend_alb_name" {
   default = "backend_alb"
 }
-
+variable "frontend_alb_description" {
+  default = "created sg for frontend_alb"
+}
+variable "frontend_alb_name" {
+  default = "frontend_alb"
+}
 variable "open_vpn_description" {
   default = "created sg for open_vpn"
 }
@@ -65,6 +70,37 @@ variable "catalogue_description" {
   default = "created sg for catalogue"
 }
 
+
+variable "user_description" {
+  default = "created sg for user"
+}
+variable "user_name" {
+  default = "user"
+}
+
+
+variable "cart_description" {
+  default = "created sg for cart"
+}
+variable "cart_name" {
+  default = "cart"
+}
+
+variable "shipping_description" {
+  default = "created sg for shipping"
+}
+variable "shipping_name" {
+  default = "shipping"
+}
+
+variable "payment_description" {
+  default = "created sg for payment"
+}
+variable "payment_name" {
+  default = "payment"
+}
+
+
 variable "vpn_ports" {
   type = list(number)
   default = [22,443,1194,943]
@@ -85,4 +121,18 @@ variable "rabbitmq_ports" {
 variable "catalogue_ports" {
   default = [22,8080]
 }
+variable "user_ports" {
+  default = [22,8080]
+}
+variable "cart_ports" {
+  default = [22,8080]
+}
+variable "shipping_ports" {
+  default = [22,8080]
+}
+variable "payment_ports" {
+  default = [22,8080]
+}
+
+
 
