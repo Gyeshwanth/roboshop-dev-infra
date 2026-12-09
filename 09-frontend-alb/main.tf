@@ -1,6 +1,6 @@
 module "frontend_alb" {
   source                     = "terraform-aws-modules/alb/aws"
-  internal                   = true
+  internal                   = false
   name                       = "${var.project}-${var.env}-frontend-alb"
   vpc_id                     = local.vpc_id
   subnets                    = local.public_subnet_id
