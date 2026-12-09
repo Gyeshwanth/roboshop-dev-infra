@@ -57,7 +57,7 @@ resource "aws_cloudfront_distribution" "roboshop" {
 
 resource "aws_route53_record" "frontend_alb" {
   zone_id  = var.zone_id
-  name     = "${var.project}-cdn.daws90s.shop"
+  name     = "${var.project}-cdn.${var.zone_name}"
   type     = "A"
 
   alias {
